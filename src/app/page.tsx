@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import UserPrograms from "@/components/UsersPrograms";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
-import { DumbbellIcon } from "lucide-react";
+import { DumbbellIcon, MessageCircleIcon } from "lucide-react";
+import { useRef } from "react";
 
 const HomePage = () => {
+  const terminalRef = useRef<HTMLDivElement>(null);
   return (
     <div className="flex flex-col min-h-screen text-foreground overflow-hidden">
       <section className="relative z-10 py-24 flex-grow">
@@ -76,6 +78,16 @@ const HomePage = () => {
                     <ArrowRightIcon className="ml-2 size-5" />
                   </Link>
                 </Button>
+                <Button
+                  size="lg"
+                  className="overflow-hidden px-8 py-6 text-lg font-medium rounded-full transition-all duration-300 hover:scale-105"
+                  onClick={() => {
+                    terminalRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                >
+                  Chat with AI
+                  <MessageCircleIcon className="ml-2 size-5" />
+                </Button>
               </div>
             </div>
 
@@ -90,7 +102,7 @@ const HomePage = () => {
               </div>
 
               {/* IMAGE CONTAINER */}
-              <div className="relative aspect-square max-w-lg mx-auto">
+              <div ref={terminalRef} className="relative aspect-square max-w-lg mx-auto">
                 <div className="relative overflow-hidden rounded-2xl bg-card">
                   <img
                     src="/aiImage.avif"
